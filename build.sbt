@@ -16,9 +16,9 @@ lazy val `kneiphof` = project
   .in(file("."))
   .enablePlugins(ScalaUnidocPlugin)
   .settings(
-    packagePrefix                          := "com.alecdorrington.kneiphof",
+    packagePrefix := "com.alecdorrington.kneiphof",
     libraryDependencies += "com.alecdorrington" %% "scalgebra" % "0.5.0",
-    libraryDependencies += "org.scalameta" %% "munit" % "1.3.6" % Test,
+    libraryDependencies += "org.scalameta"      %% "munit"     % "1.3.7" % Test,
 
     // Workaround for an sbt 2.0.x classloader bug where in-process test runs
     // can't see Test-scoped dependencies (NoClassDefFoundError: munit/FunSuite).
