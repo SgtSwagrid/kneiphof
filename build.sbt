@@ -12,12 +12,18 @@ scalacOptions ++= Seq(
   "-explain-cyclic",
 )
 
+// Scalgebra, my own library, is built from source at this commit of its
+// repository (see `Sources`). Before a release, it must be the commit of one.
+val scalgebraCommit = "33665e72c2422db249694d55a098722bf09a2dbd"
+
 lazy val `kneiphof` = project
   .in(file("."))
   .enablePlugins(ScalaUnidocPlugin)
-  // Scalgebra is built from source, at the commit which
-  // `project/sources.properties` pins.
-  .dependsOn(Sources.project("SgtSwagrid/scalgebra", "scalgebra"))
+  .dependsOn(Sources.project(
+    "SgtSwagrid/scalgebra",
+    scalgebraCommit,
+    "scalgebra",
+  ))
   .settings(
     packagePrefix                          := "com.alecdorrington.kneiphof",
     libraryDependencies += "org.scalameta" %% "munit" % "1.3.7" % Test,
