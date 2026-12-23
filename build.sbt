@@ -20,7 +20,7 @@ lazy val `kneiphof` = project
   .dependsOn(Sources.project("SgtSwagrid/scalgebra", "scalgebra"))
   .settings(
     packagePrefix                          := "com.alecdorrington.kneiphof",
-    libraryDependencies += "org.scalameta" %% "munit" % "1.3.6" % Test,
+    libraryDependencies += "org.scalameta" %% "munit" % "1.3.7" % Test,
 
     // Workaround for an sbt 2.0.x classloader bug where in-process test runs
     // can't see Test-scoped dependencies (NoClassDefFoundError: munit/FunSuite).
