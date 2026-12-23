@@ -12,13 +12,21 @@ scalacOptions ++= Seq(
   "-explain-cyclic",
 )
 
+// Scalgebra, my own library, is built from source at this commit of its
+// repository (see `Sources`). Before a release, it must be the commit of one.
+val scalgebraCommit = "33665e72c2422db249694d55a098722bf09a2dbd"
+
 lazy val `kneiphof` = project
   .in(file("."))
   .enablePlugins(ScalaUnidocPlugin)
+  .dependsOn(Sources.project(
+    "SgtSwagrid/scalgebra",
+    scalgebraCommit,
+    "scalgebra",
+  ))
   .settings(
-    packagePrefix := "com.alecdorrington.kneiphof",
-    libraryDependencies += "com.alecdorrington" %% "scalgebra" % "0.5.0",
-    libraryDependencies += "org.scalameta"      %% "munit"     % "1.3.7" % Test,
+    packagePrefix                          := "com.alecdorrington.kneiphof",
+    libraryDependencies += "org.scalameta" %% "munit" % "1.3.7" % Test,
 
     // Workaround for an sbt 2.0.x classloader bug where in-process test runs
     // can't see Test-scoped dependencies (NoClassDefFoundError: munit/FunSuite).
